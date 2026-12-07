@@ -8,7 +8,7 @@ Inspect every layer of the stack (e.g., global stylesheets, component libraries,
 3. **Document Concrete Evidence:** For every violation, provide the exact file path, line number(s), current offending snippet, root cause, and recommended token/pattern replacement.
 
 ### Deliverable 1: Segmented & Prioritized Audit Report
-Organize the findings strictly using the following hierarchy:
+Produce it using the companion template (`templates/audit-report-template.md`) so audits are comparable across sites and sprints. Organize the findings strictly using the following hierarchy:
 1. **By Architectural Layer** (e.g., Core/Tokens, Layout Primitives, Shared UI Components, Feature/Page Views)
 2. **By Violation Category within each Layer** (e.g., Hardcoded/Inline Styling, Breakpoint & Viewport Failures, Fluidity & Scaling, Touch & Accessibility)
 3. **Prioritized by Severity within each Category** (`P0: Critical/Broken UI`, `P1: Major UX/Brand Drift`, `P2: Maintainability/Token Debt`)
@@ -17,3 +17,7 @@ Organize the findings strictly using the following hierarchy:
 Provide a sequenced, multi-sprint remediation roadmap to modernize the UX across all screen sizes while enforcing strict brand consistency across all user-facing surfaces:
 * **Sprint Breakdown:** Group tasks logically (e.g., Sprint 1: Token Foundation & Layout Primitives; Sprint 2: Core Components; Sprint 3: High-Traffic Views & Edge Cases) so earlier sprints unblock later ones without regression.
 * **Acceptance Criteria & Guardrails:** Define clear "Definition of Done" criteria per sprint, including visual regression testing, viewport matrix verification, and linting rules (e.g., Stylelint/ESLint) to prevent future inline or hardcoded style drift.
+
+### Validation & Standards
+* Validate every finding against the companion knowledge base (`docs/responsiveness-kb.md`): its thresholds (§9), token scales (§2), and fix-ownership rule (§1.2) are the standard — a "violation" the KB does not define is an observation, not a finding.
+* Flag fixes made at the WRONG layer (e.g., media-query band-aids over missing tokens) — the layer model is the backbone of the report.

@@ -1,0 +1,58 @@
+/**
+ * tokens.css — starter token layer (KB §2), ready to adopt and rebrand.
+ *
+ * This file IS the exemption to the token lint: raw values live here and
+ * nowhere else. Multi-site shops: copy per brand, override the brand block,
+ * never fork the scale structure (KB §2.3).
+ *
+ * Format note: this is plain CSS custom properties. If tokens must cross
+ * tools/brands (design software, native apps), express the same values in
+ * W3C DTCG JSON and generate this file — one source of truth.
+ */
+:root {
+  /* ── spacing: 4/8pt base (KB §2.1) ─────────────────────────────── */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-fluid: clamp(1.5rem, 4vw + 0.5rem, 4rem);
+
+  /* ── type: fluid scale, one formula per step (KB §2.2) ─────────── */
+  --text--2: clamp(0.78rem, 0.75rem + 0.15vw, 0.85rem); /* small print */
+  --text--1: clamp(0.89rem, 0.85rem + 0.2vw, 0.95rem);
+  --text-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);    /* body */
+  --text-1: clamp(1.19rem, 1.1rem + 0.45vw, 1.35rem);
+  --text-2: clamp(1.42rem, 1.3rem + 0.6vw, 1.7rem);
+  --text-3: clamp(1.7rem, 1.5rem + 1vw, 2.25rem);       /* h2 */
+  --text-4: clamp(2.04rem, 1.7rem + 1.7vw, 3rem);       /* h1 */
+
+  /* ── radii & elevation (KB §2.3) ────────────────────────────────── */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-pill: 9999px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-3: 0 12px 32px rgb(0 0 0 / 0.16);
+
+  /* ── z-index: named scale with headroom (KB §2.3) ──────────────── */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 150;
+  --z-modal: 200;
+  --z-toast: 300;
+
+  /* ── brand block: override these, keep the scales above ────────── */
+  --color-bg: #ffffff;
+  --color-surface: #f6f6f4;
+  --color-text: #1a1a1a;
+  --color-text-muted: #55555a;
+  --color-accent: #0a66c2;
+  --color-accent-contrast: #ffffff;
+  --color-danger: #b3261e;
+  --color-success: #1e7d32;
+}

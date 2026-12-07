@@ -1,6 +1,6 @@
 # Layer-Aware Responsiveness & Design-System KB
 ### Working reference for agents building and fixing multi-site frontends
-v1.0 · client-neutral · stack-agnostic · pairs with `prompts/responsiveness-audit-prompt.md`
+v1.1.0 · client-neutral · stack-agnostic · pairs with `prompts/responsiveness-audit-prompt.md`
 
 > **How to use this:** when you get a "it looks broken on mobile" ticket or a
 > full design audit, work top-down through the layer model (§1), apply the
@@ -47,7 +47,7 @@ A problem is fixed at the **lowest layer that can own it**:
 
 ## 2. L0 — Tokens
 
-**The rule: zero magic numbers.** Every visual decision resolves to a named token. If a value appears twice, it must be a token; if it appears once and isn't on the scale, it's a bug, not a choice.
+**The rule: zero magic numbers.** Every visual decision resolves to a named token. If a value appears twice, it must be a token; if it appears once and isn't on the scale, it's a bug, not a choice. (One carve-out, encoded in the token lint: **0 is not a magic number** — zero is a scale value. Nor are `auto`, `transparent`, or `currentColor`.)
 
 ### 2.1 Spacing scale (4/8pt base)
 ```
@@ -74,7 +74,7 @@ Rule: font-size is **never** set outside the scale — not inline, not per-break
 - **Radius:** `--radius-s/m/l/pill` (e.g. 4/8/16/999px).
 - **Shadow:** 2–3 elevation levels, no ad-hoc shadows.
 - **Z-index:** named scale with headroom (`--z-dropdown: 100`, `--z-modal: 200`, `--z-toast: 300`). `z-index: 9999` is a confession that the scale doesn't exist.
-- **Format:** keep tokens in one file (CSS custom properties are fine; W3C DTCG JSON if tokens must cross tools/brands). Multi-site shops: brand tokens extend a shared core — one core, N brand overrides, never N independent scales.
+- **Format:** keep tokens in one file (CSS custom properties are fine; W3C DTCG JSON if tokens must cross tools/brands). Multi-site shops: brand tokens extend a shared core — one core, N brand overrides, never N independent scales. The layer model is stack-agnostic even where the syntax isn't: Tailwind users express the same scales in theme config (`@theme`), Sass users map 1:1 to variables — don't let tooling vocabulary disguise a missing token layer.
 
 ### 2.4 Instant audit check
 `grep -rnE "(padding|margin|gap|font-size|border-radius|z-index):[^;]*[0-9]{2,}" --include="*.css"` — every hit is either a token definition or a violation. Nothing in between.
@@ -118,7 +118,7 @@ Learn one small set of patterns that cover ~95% of layouts (the "Every Layout" s
 ## 5. L3 — Views
 
 - Every page template gets its own breakpoint audit — never assume components' responsiveness composes into a responsive page (spacing accumulation and stacking order are where it breaks).
-- **Overflow hunting:** on every view, check `document.documentElement.scrollWidth <= window.innerWidth` at 320px. Any horizontal scroll at 320px is a P0 unless the section is intentionally a reel/scroller.
+- **Overflow hunting:** on every view, check `document.documentElement.scrollWidth <= window.innerWidth` at 320px. Any horizontal scroll at 320px is a P0 unless the section is intentionally a reel/scroller. (Severity vocabulary P0/P1/P2 is defined in the audit prompt and encoded per-finding in `templates/audit-report-template.md`.)
 - **Common L3 failure modes:** fixed-height heroes clipping text at large font scales; `100vw` anywhere (includes the scrollbar — use `100%`); full-bleed sections inside centered containers; sticky footers over content on short viewports; long unbroken strings (URLs, emails) blowing out cells — `overflow-wrap: anywhere` on user-content containers.
 - Dead/placeholder affordances (a callout styled like a button that does nothing) are L3 trust bugs: on any commercial site they read as "unproofed" — ticket them with copy fixes, not just CSS.
 
